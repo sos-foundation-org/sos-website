@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, Linkedin, Instagram, Facebook } from "lucide-react";
 import MobileNav from "@/components/ui/MobileNav";
+import { UNIT_TOTALS, isHiddenAuthor, isHiddenMember, isHiddenThemeKey } from "@/content/researchUnit";
 
 // ─── Design tokens — identical to main site ──────────────────────────────────
 const COLORS = {
@@ -483,6 +484,17 @@ const PUBLICATIONS: Array<{
   },
 ];
 
+// Hidden members (src/content/researchUnit.ts) are filtered out here. The
+// publication list is numbered in display order, so hiding leaves no gaps.
+const VISIBLE_SCIENTISTS = SCIENTISTS.filter((s) => !isHiddenMember(s.name));
+const VISIBLE_PUBLICATIONS = (() => {
+  let n = 0;
+  return PUBLICATIONS.map((g) => ({
+    ...g,
+    entries: g.entries.filter((e) => !isHiddenAuthor(e.bold)).map((e) => ({ ...e, num: ++n })),
+  })).filter((g) => g.entries.length > 0);
+})();
+
 // ─── Page ──────────────────────────────────────────────────────────────────────
 
 export default function ResearchView() {
@@ -599,7 +611,7 @@ export default function ResearchView() {
                 </p>
 
                 <div className="mt-8 flex flex-wrap justify-center gap-3">
-                  {["SOS Foundation", "65+ Publications", "2,200+ Citations"].map((badge) => (
+                  {["SOS Foundation", `${UNIT_TOTALS.publications} Publications`, `${UNIT_TOTALS.citations} Citations`].map((badge) => (
                     <span
                       key={badge}
                       className="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-sm text-white/80"
@@ -879,14 +891,14 @@ export default function ResearchView() {
                 Meet the Research Scientists
               </h2>
               <p className="mt-3 text-base" style={{ color: "rgba(255,255,255,0.55)" }}>
-                Specialists who extend the unit into new domains, from atmospheric chemistry and the
-                environmental signals that shape ecological systems to the genomics and evolution of
-                insects.
+                {isHiddenMember("Qian Tang")
+                  ? "Specialists who extend the unit into new domains, from atmospheric chemistry to the environmental signals that shape ecological systems."
+                  : "Specialists who extend the unit into new domains, from atmospheric chemistry and the environmental signals that shape ecological systems to the genomics and evolution of insects."}
               </p>
             </motion.div>
 
             <div className="mt-10 space-y-6">
-              {SCIENTISTS.map((s, i) => (
+              {VISIBLE_SCIENTISTS.map((s, i) => (
                 <motion.div
                   key={s.name}
                   initial={{ opacity: 0, y: 16 }}
@@ -1137,7 +1149,7 @@ export default function ResearchView() {
                       <div className="text-[10px] font-medium tracking-wide text-white/30 uppercase mb-2">
                         Contributions
                       </div>
-                      {theme.liu && (
+                      {theme.liu && !isHiddenThemeKey("liu") && (
                         <div className="flex items-start gap-2">
                           <span
                             className="text-[10px] font-semibold shrink-0 mt-0.5 w-7"
@@ -1148,7 +1160,7 @@ export default function ResearchView() {
                           <span className="text-xs text-white/55 leading-snug">{theme.liu}</span>
                         </div>
                       )}
-                      {theme.chan && (
+                      {theme.chan && !isHiddenThemeKey("chan") && (
                         <div className="flex items-start gap-2">
                           <span
                             className="text-[10px] font-semibold shrink-0 mt-0.5 w-7"
@@ -1159,7 +1171,7 @@ export default function ResearchView() {
                           <span className="text-xs text-white/55 leading-snug">{theme.chan}</span>
                         </div>
                       )}
-                      {theme.tang && (
+                      {theme.tang && !isHiddenThemeKey("tang") && (
                         <div className="flex items-start gap-2">
                           <span
                             className="text-[10px] font-semibold shrink-0 mt-0.5 w-7"
@@ -1170,7 +1182,7 @@ export default function ResearchView() {
                           <span className="text-xs text-white/55 leading-snug">{theme.tang}</span>
                         </div>
                       )}
-                      {theme.lee && (
+                      {theme.lee && !isHiddenThemeKey("lee") && (
                         <div className="flex items-start gap-2">
                           <span
                             className="text-[10px] font-semibold shrink-0 mt-0.5 w-7"
@@ -1319,7 +1331,7 @@ export default function ResearchView() {
                 "PNAS": COLORS.data,
                 "Communications Biology": COLORS.data,
               };
-              const allPubs = PUBLICATIONS.flatMap((g) =>
+              const allPubs = VISIBLE_PUBLICATIONS.flatMap((g) =>
                 g.entries.map((e) => ({ ...e, year: g.year }))
               );
               const highlighted = allPubs.filter((p) => HIGHLIGHT_JOURNALS.has(p.journal));
@@ -1339,7 +1351,7 @@ export default function ResearchView() {
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.22, ease: "easeOut" }}
                       >
-                        {PUBLICATIONS.map((group, gi) => (
+                        {VISIBLE_PUBLICATIONS.map((group, gi) => (
                           <div
                             key={group.year}
                             className={gi > 0 ? "mt-8 pt-8 border-t" : ""}
@@ -1358,7 +1370,7 @@ export default function ResearchView() {
                                     className="text-xs font-medium shrink-0 mt-0.5 w-5 text-right tabular-nums"
                                     style={{ color: "rgba(31,42,51,0.30)" }}
                                   >
-                                    {pub.id}.
+                                    {pub.num}.
                                   </span>
                                   <div
                                     className="text-sm leading-relaxed"

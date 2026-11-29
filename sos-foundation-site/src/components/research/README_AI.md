@@ -163,8 +163,11 @@ Current contributions: 03 Conservation (Liu, Chan, Tang),
 
 ### 3.6 Header totals (Research hero + About)
 
-The hero badges and the About page show the **sum over all members**,
-rounded down to a "+" figure (65+, 1,500+, 2,200+…). Update both places together.
+The hero badges and the home page show the **sum over all visible
+members**, rounded down to a "+" figure. Both read `UNIT_TOTALS` from
+`src/content/researchUnit.ts`, which sums `MEMBER_TALLY` there: add the new
+person's row to `MEMBER_TALLY` and both places update. Hidden members are
+left out of the sum automatically.
 
 | Member | Publications | Citations | Source |
 |---|---|---|---|
@@ -174,8 +177,27 @@ rounded down to a "+" figure (65+, 1,500+, 2,200+…). Update both places togeth
 | Wen-Chien Lee | 8 | 136 | Google Scholar screenshot, 2026-11-27 |
 | **Total** | **68 → "65+"** | **2,242 → "2,200+"** | |
 
-Add the new person's row, re-sum, round down (65+, 1,500+, 2,000+…).
-Update this table in the same commit.
+With Qian Tang hidden (since 2026-11-29) the site shows 48 → "45+" and
+1,602 → "1,600+". Keep this table and `MEMBER_TALLY` in step.
+
+### 3.7 Hiding a member (keep the data, show nothing)
+
+Add one line to `HIDDEN_MEMBERS` in `src/content/researchUnit.ts`:
+
+```ts
+{ name: "Qian Tang", pubName: "Tang Q", themeKey: "tang" },
+```
+
+That removes their card, their Publication record entries (the list
+renumbers itself), their theme-card contribution lines, and their share of
+the totals on /research and the home page. Nothing is deleted. To show
+them again, **delete that line**. The photo stays in `public/pics/`.
+
+Text written specifically for a member (e.g. the Scientists subtitle, which
+mentions Qian's field) checks `isHiddenMember("…")`; search for the name
+when hiding someone new.
+
+Currently hidden: Qian Tang (2026-11-29, Ping's request).
 
 ## 4. Verify, report, ship
 
