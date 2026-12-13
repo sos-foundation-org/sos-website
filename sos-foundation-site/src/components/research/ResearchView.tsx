@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, Linkedin, Instagram, Facebook } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, Linkedin, Instagram, Facebook, Mail } from "lucide-react";
 import MobileNav from "@/components/ui/MobileNav";
 import { UNIT_TOTALS, isHiddenAuthor, isHiddenMember, isHiddenThemeKey } from "@/content/researchUnit";
 
@@ -867,6 +867,19 @@ export default function ResearchView() {
                   </div>
                 </motion.div>
               ))}
+            </div>
+
+            {/* Contact e-mail for the Research Unit */}
+            <div className="mt-8 flex flex-wrap items-center gap-2 text-sm" style={{ color: "rgba(255,255,255,0.55)" }}>
+              <Mail size={15} style={{ color: COLORS.gold }} />
+              <span>Contact:</span>
+              <a
+                href="mailto:research@sos-network.org"
+                className="font-medium underline-offset-4 hover:underline"
+                style={{ color: COLORS.gold }}
+              >
+                research@sos-network.org
+              </a>
             </div>
           </section>
 
