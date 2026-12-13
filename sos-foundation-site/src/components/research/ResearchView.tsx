@@ -70,6 +70,7 @@ const DIRECTORS = [
     name: "Cong Liu",
     title: "Research Director, SOS Research Unit",
     affiliation: "Associate at Museum of Comparative Zoology, Harvard University",
+    email: "research@sos-network.org",
     role: "Entomologist · AI Scientist · Sustainability Advocate",
     phd: "Ph.D. Ecology and Evolution — OIST (2018)",
     bio: "Cong Liu brings deep domain expertise in ant systematics, conservation genomics, and biosecurity, combined with industry-grade AI and data science capabilities from the pharmaceutical sector. His work spans three continents, 15+ years of research experience, and 34+ peer-reviewed publications.",
@@ -89,6 +90,7 @@ const DIRECTORS = [
     name: "Wei-Ping Chan",
     title: "Research Director, SOS Research Unit",
     affiliation: "Associate at Department of Organismic and Evolutionary Biology, Harvard University",
+    email: "research@sos-network.org",
     role: "Exploratory Data Scientist · Interdisciplinary Researcher",
     phd: "Ph.D. Organismic and Evolutionary Biology — Harvard (2023)",
     bio: "Wei-Ping Chan is an interdisciplinary researcher working across high-throughput imaging, physics-informed ecological modeling, and causal inference, with expertise in Lepidoptera biology and climate–biodiversity systems. His work integrates biological observation with data-driven analysis across scales and domains.",
@@ -827,6 +829,13 @@ export default function ResearchView() {
                         {d.title}
                       </div>
                       <div className="text-xs mt-0.5 text-white/55">{d.affiliation}</div>
+                      <a
+                        href={`mailto:${d.email}`}
+                        className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline"
+                        style={{ color: COLORS.gold }}
+                      >
+                        <Mail size={14} /> {d.email}
+                      </a>
                     </div>
                   </div>
 
@@ -867,19 +876,6 @@ export default function ResearchView() {
                   </div>
                 </motion.div>
               ))}
-            </div>
-
-            {/* Contact e-mail for the Research Unit */}
-            <div className="mt-8 flex flex-wrap items-center gap-2 text-sm" style={{ color: "rgba(255,255,255,0.55)" }}>
-              <Mail size={15} style={{ color: COLORS.gold }} />
-              <span>Contact:</span>
-              <a
-                href="mailto:research@sos-network.org"
-                className="font-medium underline-offset-4 hover:underline"
-                style={{ color: COLORS.gold }}
-              >
-                research@sos-network.org
-              </a>
             </div>
           </section>
 
