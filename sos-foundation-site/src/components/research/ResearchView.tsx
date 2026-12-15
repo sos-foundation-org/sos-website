@@ -90,7 +90,7 @@ const DIRECTORS = [
     name: "Wei-Ping Chan",
     title: "Research Director, SOS Research Unit",
     affiliation: "Associate at Department of Organismic and Evolutionary Biology, Harvard University",
-    email: "research@sos-network.org",
+    email: "wpchan@sos-network.org",
     role: "Exploratory Data Scientist · Interdisciplinary Researcher",
     phd: "Ph.D. Organismic and Evolutionary Biology — Harvard (2023)",
     bio: "Wei-Ping Chan is an interdisciplinary researcher working across high-throughput imaging, physics-informed ecological modeling, and causal inference, with expertise in Lepidoptera biology and climate–biodiversity systems. His work integrates biological observation with data-driven analysis across scales and domains.",
